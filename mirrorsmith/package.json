@@ -1,0 +1,11 @@
+{
+  "name": "mirrorsmith-skill-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Co-located runtime deps for the mirrorsmith skill scripts (installed next to scripts/ so imports resolve wherever the skill lives).",
+  "dependencies": {
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0"
+  }
+}
