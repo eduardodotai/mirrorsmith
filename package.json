@@ -1,0 +1,14 @@
+{
+  "name": "mirrorsmith",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test \"mirrorsmith/scripts/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0"
+  }
+}
