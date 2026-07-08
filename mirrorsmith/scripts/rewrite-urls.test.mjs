@@ -27,3 +27,12 @@ test('rewrites css url()', () => {
   const out = rewriteCss('.h{background:url("https://site.com/img/hero.jpg")}', origin, map);
   assert.match(out, /url\("\/img\/hero\.jpg"\)/);
 });
+test('query-insensitive: matches an image referenced with a different query string', () => {
+  const out = rewriteHtml('<img src="https://site.com/img/hero.jpg?scale-down-to=512&width=1180">', map, origin);
+  assert.match(out, /src="\/img\/hero\.jpg"/);
+});
+test('rewrites every url in a srcset', () => {
+  const out = rewriteHtml('<img srcset="https://site.com/img/hero.jpg?width=800 800w, https://site.com/img/hero.jpg?width=1600 1600w">', map, origin);
+  assert.match(out, /\/img\/hero\.jpg 800w/);
+  assert.match(out, /\/img\/hero\.jpg 1600w/);
+});
