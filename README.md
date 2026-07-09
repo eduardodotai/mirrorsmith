@@ -1,5 +1,7 @@
 <div align="center">
 
+**🇧🇷 Português** · [🇺🇸 English](README.en.md)
+
 ![mirrorsmith](assets/cover.png)
 
 # mirrorsmith
