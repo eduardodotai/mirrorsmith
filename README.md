@@ -54,9 +54,9 @@ Hybrid (skill-forge Tier 3): a **spine** `mirrorsmith/SKILL.md` orchestrates; fo
 ```
 mirrorsmith/                    spine SKILL.md + references/ + scripts/ + assets/
 mirrorsmith-runtime-mirror/     capture → rewrite → offline-runnable mirror
-mirrorsmith-recreate/           clean editable rebuild (+ rebrand)      [v1.1]
+mirrorsmith-recreate/           clean editable rebuild (+ rebrand)
 mirrorsmith-validate/           perceptual diff + offline proof + report
-mirrorsmith-eval/               regression-test the skill vs a site set [v1.1]
+mirrorsmith-eval/               regression-test the skill vs a site set
 ```
 
 Browser work is done by the agent via chrome-devtools MCP (inside the SKILL files). The five `scripts/*.mjs` are **pure, unit-tested** helpers:
@@ -66,17 +66,22 @@ Browser work is done by the agent via chrome-devtools MCP (inside the SKILL file
 | `serve.mjs` | Local static server (SPA fallback, byte-range for media) |
 | `capture.mjs` | Download an asset list → local files + `manifest.json` |
 | `rewrite-urls.mjs` | Point assets at local copies (query-insensitive + srcset), strip SRI/SW |
+| `rewrite-js-imports.mjs` | Rewrite absolute imports inside `.mjs`/`.js` chunks → local (offline SPA) |
 | `screenshot-diff.mjs` | Perceptual diff → fidelity % (honest size penalty) |
 | `offline-check.mjs` | Scan a mirror for live-origin dependence |
+| `benchmark.mjs` | Aggregate eval runs + detect regressions across skill versions |
 
 Run the tests: `npm test` (Node's built-in runner).
 
-## Status (v1)
+## Status (v1.1)
 
-- ✅ Executable core — 5 scripts, **20/20 tests green**.
+- ✅ Executable core — **7 scripts, 30/30 tests green**.
 - ✅ **Mirror path proven** on a live Framer site (mattis.framer.website): capture → rewrite → serve renders faithfully; measured **96.7%** hero fidelity.
-- ✅ Spine + validate + runtime-mirror sub-skills + reference modules.
-- 🔜 v1.1: `mirrorsmith-recreate` and the `mirrorsmith-eval` harness (+ eval-set) are scaffolded and next on the roadmap. The offline runtime mirror of heavy JS SPAs (rewriting import maps inside `.mjs` chunks) is the documented hardening frontier.
+- ✅ Spine + all four sub-skills (runtime-mirror, recreate, validate, eval) + 8 reference modules.
+- ✅ **Recreate mode** — clean editable rebuild + rebrand.
+- ✅ **Eval harness** — `benchmark.mjs` aggregates runs and flags regressions (below-min / fidelity-drop / offline-broke); self-test caught a synthetic 96.7%→60% drop.
+- ✅ **Offline-SPA hardening** — `rewrite-js-imports` rewrites absolute module imports inside `.mjs`/`.js` chunks so heavy runtimes resolve locally.
+- 🔭 Ongoing: grow the eval-set with permitted sites; runtime `fetch()` of live JSON/data (beyond module imports) is still reported as a gap, not faked.
 
 ## Ethics & licensing
 
