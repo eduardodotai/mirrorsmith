@@ -44,19 +44,23 @@ For the entry HTML and every captured `.css`, rewrite remote URLs to local and s
 node --input-type=module -e '
 import { readFileSync, writeFileSync } from "node:fs";
 import { buildAssetMap, rewriteHtml, rewriteCss } from "./mirrorsmith/scripts/rewrite-urls.mjs";
+import { rewriteJsImports } from "./mirrorsmith/scripts/rewrite-js-imports.mjs";
 const dir = process.argv[1];                    // <artifacts>/mirror
 const origin = process.argv[2];                 // e.g. https://mattis.framer.website
 const manifest = JSON.parse(readFileSync(dir+"/manifest.json","utf8"));
 const map = buildAssetMap(manifest, origin);
-// index.html
+// entry document
 writeFileSync(dir+"/index.html", rewriteHtml(readFileSync(dir+"/index.html","utf8"), map, origin));
-// every css file in the manifest
-for (const m of manifest) if (m.localPath && m.localPath.endsWith(".css")) {
-  const f = dir+"/"+m.localPath; writeFileSync(f, rewriteCss(readFileSync(f,"utf8"), origin, map));
+// css → rewrite url(); js modules → rewrite absolute imports so the runtime resolves offline
+for (const m of manifest) {
+  if (!m.localPath) continue;
+  const f = dir+"/"+m.localPath;
+  if (m.localPath.endsWith(".css")) writeFileSync(f, rewriteCss(readFileSync(f,"utf8"), origin, map));
+  else if (m.localPath.endsWith(".mjs") || m.localPath.endsWith(".js")) writeFileSync(f, rewriteJsImports(readFileSync(f,"utf8"), map, origin));
 }
 ' <artifacts>/mirror <origin>
 ```
-Notes: this strips `integrity`/`crossorigin`, neutralizes `serviceWorker.register`, and points `src`/`href`/`url()` at local copies. For JS that hard-codes absolute asset URLs, see `references/runtime-assets.md`.
+Notes: this strips `integrity`/`crossorigin`, neutralizes `serviceWorker.register`, points `src`/`href`/`url()`/`srcset` at local copies, AND rewrites absolute module imports inside `.mjs`/`.js` chunks to local paths (offline SPA resolution — see `references/runtime-assets.md`). Any runtime `fetch()` of live JSON/data that isn't a module import remains a gap → hand it to validate.
 
 ### 4. Serve
 ```

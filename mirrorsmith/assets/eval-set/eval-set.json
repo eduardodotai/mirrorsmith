@@ -1,0 +1,24 @@
+{
+  "note": "Regression test set for the mirrorsmith skill. ONLY add sites you have the right to clone (your own, client, demo, or explicitly permitted). minAcceptablePct = the fidelity floor below which eval fails for that site. Mattis is the seeded baseline from v1's proven run.",
+  "sites": [
+    {
+      "url": "https://mattis.framer.website/",
+      "class": "no-code",
+      "framework": "Framer",
+      "expectedMode": "mirror",
+      "minAcceptablePct": 85,
+      "baselinePct": 96.71,
+      "knownGaps": [
+        "live clock in hero (non-deterministic)",
+        "Framer template promo + 'Made in Framer' badges (editor chrome, excluded)",
+        "full offline needs all JS chunks captured + rewrite-js-imports applied"
+      ]
+    }
+  ],
+  "_placeholders_to_add": [
+    { "class": "no-code", "example": "a Webflow site you own", "expectedMode": "mirror", "minAcceptablePct": 88 },
+    { "class": "modern-web", "example": "a Next.js/Nuxt marketing site you own", "expectedMode": "mirror", "minAcceptablePct": 85 },
+    { "class": "award", "example": "a WebGL/Three.js site you own", "expectedMode": "mirror", "minAcceptablePct": 70 },
+    { "class": "static", "example": "a classic static/WordPress site you own", "expectedMode": "mirror", "minAcceptablePct": 92 }
+  ]
+}
