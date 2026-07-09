@@ -21,7 +21,7 @@ export function buildAssetMap(manifest, origin) {
   return map;
 }
 
-function resolveLocal(ref, assetMap, origin) {
+export function resolveLocal(ref, assetMap, origin) {
   if (!ref || ref.startsWith('data:') || ref.startsWith('#')) return null;
   let u;
   try { u = new URL(ref, origin); } catch { return null; }
